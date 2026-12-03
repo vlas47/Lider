@@ -47,13 +47,14 @@ class PublicSiteTests(SimpleTestCase):
             f"/static/{image_path}",
         )
         self.assertIsNotNone(finders.find(image_path))
-        self.assertContains(response, "?v=20261104-krona-portfolio")
+        self.assertContains(response, "?v=20261203-cutpro-portfolio")
 
     def test_home_config_includes_latest_portfolio_previews(self):
         response = self.client.get(reverse("pages:home"))
         previews = {
             "portfolioSantehshkaf": "img/portfolio-santehshkaf-20261019.jpg",
             "portfolioLextours": "img/portfolio-lextours-20261019.jpg",
+            "portfolioCutPro": "img/portfolio-cutpro-20261203.png",
         }
 
         for config_key, image_path in previews.items():
