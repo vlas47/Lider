@@ -22,6 +22,7 @@ const fallbackConfig = {
     portfolioLextours: "/static/img/portfolio-lextours-20261019.jpg",
     portfolioMotion: "/static/img/portfolio-motion-20261027.jpg",
     portfolioKrona: "/static/img/portfolio-krona-20261104.webp",
+    portfolioCutPro: "/static/img/portfolio-cutpro-20261203.png",
     licenseFsb: "/static/img/license-fsb-2019.png",
   },
   urls: {
@@ -114,6 +115,14 @@ const projects = [
     url: "https://krona38.ru/",
     domain: "krona38.ru",
     image: "portfolioKrona",
+  },
+  {
+    title: "CutPro",
+    type: "Мебельное производство",
+    text: "Калькулятор стоимости раскроя ЛДСП и обработки деталей с импортом спецификаций из Excel и БАЗИС-Мебельщика.",
+    url: "https://liderscan.ru/demo/cutpro/",
+    domain: "liderscan.ru/demo/cutpro",
+    image: "portfolioCutPro",
   },
   {
     title: "Сигнал",
