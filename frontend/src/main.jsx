@@ -23,6 +23,7 @@ const fallbackConfig = {
     portfolioMotion: "/static/img/portfolio-motion-20261027.jpg",
     portfolioKrona: "/static/img/portfolio-krona-20261104.webp",
     portfolioCutPro: "/static/img/portfolio-cutpro-20261203.png",
+    portfolioAlxExpert: "/static/img/portfolio-alx-expert-20261207.webp",
     licenseFsb: "/static/img/license-fsb-2019.png",
   },
   urls: {
@@ -108,6 +109,14 @@ const services = [
 ];
 
 const projects = [
+  {
+    title: "Центр консультирования граждан",
+    type: "Юридические услуги",
+    text: "Обновление сайта юридических консультаций: новая главная, мобильная навигация и двухшаговая форма заявки.",
+    url: "https://alx-expert.ru/",
+    domain: "alx-expert.ru",
+    image: "portfolioAlxExpert",
+  },
   {
     title: "КРОНА",
     type: "Учебный центр",

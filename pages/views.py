@@ -41,6 +41,7 @@ class HomeView(TemplateView):
                 "portfolioMotion": static("img/portfolio-motion-20261027.jpg"),
                 "portfolioKrona": static("img/portfolio-krona-20261104.webp"),
                 "portfolioCutPro": static("img/portfolio-cutpro-20261203.png"),
+                "portfolioAlxExpert": static("img/portfolio-alx-expert-20261207.webp"),
                 "licenseFsb": static("img/license-fsb-2019.png"),
             },
             "urls": {
