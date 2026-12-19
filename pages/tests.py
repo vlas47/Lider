@@ -47,7 +47,7 @@ class PublicSiteTests(SimpleTestCase):
             f"/static/{image_path}",
         )
         self.assertIsNotNone(finders.find(image_path))
-        self.assertContains(response, "main-add-nozbart-20260711.js?v=20261207-alx-expert-portfolio")
+        self.assertContains(response, "main-add-nozbart-20260711.js?v=20261219-house-pro-portfolio")
 
     def test_home_config_includes_latest_portfolio_previews(self):
         response = self.client.get(reverse("pages:home"))
@@ -56,6 +56,7 @@ class PublicSiteTests(SimpleTestCase):
             "portfolioLextours": "img/portfolio-lextours-20261019.jpg",
             "portfolioCutPro": "img/portfolio-cutpro-20261203.png",
             "portfolioAlxExpert": "img/portfolio-alx-expert-20261207.webp",
+            "portfolioHousePro": "img/portfolio-house-pro.webp",
         }
 
         for config_key, image_path in previews.items():

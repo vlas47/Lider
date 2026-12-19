@@ -24,6 +24,7 @@ const fallbackConfig = {
     portfolioKrona: "/static/img/portfolio-krona-20261104.webp",
     portfolioCutPro: "/static/img/portfolio-cutpro-20261203.png",
     portfolioAlxExpert: "/static/img/portfolio-alx-expert-20261207.webp",
+    portfolioHousePro: "/static/img/portfolio-house-pro.webp",
     licenseFsb: "/static/img/license-fsb-2019.png",
   },
   urls: {
@@ -109,6 +110,14 @@ const services = [
 ];
 
 const projects = [
+  {
+    title: "House Pro",
+    type: "Каркасные дома · Демо",
+    text: "Каталог проектов и построенных каркасных домов с фильтрами и интерактивной сборкой дома «Кедр» по слоям.",
+    url: "https://liderscan.ru/demo/house/",
+    domain: "liderscan.ru/demo/house",
+    image: "portfolioHousePro",
+  },
   {
     title: "Центр консультирования граждан",
     type: "Юридические услуги",
