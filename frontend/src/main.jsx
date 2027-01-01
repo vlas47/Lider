@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Archive, ArrowRight, ExternalLink, Globe2, LogIn, Phone, ShieldCheck, Trophy } from "lucide-react";
+import { Archive, ArrowDown, ArrowRight, ExternalLink, Globe2, LogIn, Phone, ShieldCheck, Trophy } from "lucide-react";
 import { AchievementDialog, AchievementNotice } from "./achievement-news";
 import "./styles.css";
+import { Projects } from "./portfolio";
 
 const fallbackConfig = {
   images: {
@@ -106,129 +107,6 @@ const services = [
     number: "06",
     title: "Оцифровка и OCR",
     text: "Загрузка документов, распознавание, проверка, электронный архив и поиск по данным.",
-  },
-];
-
-const projects = [
-  {
-    title: "House Pro",
-    type: "Каркасные дома · Демо",
-    text: "Каталог проектов и построенных каркасных домов с фильтрами и интерактивной сборкой дома «Кедр» по слоям.",
-    url: "https://liderscan.ru/demo/house/",
-    domain: "liderscan.ru/demo/house",
-    image: "portfolioHousePro",
-  },
-  {
-    title: "Центр консультирования граждан",
-    type: "Юридические услуги",
-    text: "Обновление сайта юридических консультаций: новая главная, мобильная навигация и двухшаговая форма заявки.",
-    url: "https://alx-expert.ru/",
-    domain: "alx-expert.ru",
-    image: "portfolioAlxExpert",
-  },
-  {
-    title: "КРОНА",
-    type: "Учебный центр",
-    text: "Сайт образовательного центра с каталогом программ и личными кабинетами слушателей, предприятий и сотрудников.",
-    url: "https://krona38.ru/",
-    domain: "krona38.ru",
-    image: "portfolioKrona",
-  },
-  {
-    title: "CutPro",
-    type: "Мебельное производство",
-    text: "Калькулятор стоимости раскроя ЛДСП и обработки деталей с импортом спецификаций из Excel и БАЗИС-Мебельщика.",
-    url: "https://liderscan.ru/demo/cutpro/",
-    domain: "liderscan.ru/demo/cutpro",
-    image: "portfolioCutPro",
-  },
-  {
-    title: "Сигнал",
-    type: "Демонстрационный концепт · WebGL",
-    text: "Световая скульптура превращается в живое поле, затем — в слово из частиц. Единая WebGL-сцена с реакцией на курсор и прокрутку.",
-    url: "https://liderscan.ru/demo/motion/",
-    domain: "liderscan.ru/demo/motion",
-    image: "portfolioMotion",
-  },
-  {
-    title: "Лекс-Тур",
-    type: "Туристическое агентство",
-    text: "Сайт туристического агентства с поиском туров, горящими предложениями и заявками на подбор.",
-    url: "https://lextours.ru/",
-    domain: "lextours.ru",
-    image: "portfolioLextours",
-  },
-  {
-    title: "Сантехшкаф.рф",
-    type: "Мебель на заказ",
-    text: "Сайт студии индивидуальной мебели с каталогом проектов и 3D-конструктором сантехнических шкафов.",
-    url: "https://santehshkaf.ru/",
-    domain: "santehshkaf.ru",
-    image: "portfolioSantehshkaf",
-  },
-  {
-    title: "Globe Translate",
-    type: "Бюро переводов",
-    text: "Сайт бюро переводов с каталогом услуг, переводом документов и онлайн-заявкой.",
-    url: "https://globetranslate.ru/",
-    domain: "globetranslate.ru",
-    image: "portfolioGlobeTranslate",
-  },
-  {
-    title: "АУРА",
-    type: "Рекламное агентство",
-    text: "Сайт рекламного агентства с каталогом полиграфии, сувениров и услуг для бизнеса.",
-    url: "https://aur-a.ru/",
-    domain: "aur-a.ru",
-    image: "portfolioAura",
-  },
-  {
-    title: "ФуллБокс",
-    type: "Фулфилмент",
-    text: "Сайт фулфилмент-оператора для селлеров маркетплейсов.",
-    url: "https://fullbox.ru/",
-    domain: "fullbox.ru",
-    image: "portfolioFullbox",
-  },
-  {
-    title: "Дом Капсул",
-    type: "Производство",
-    text: "Сайт производителя капсульной мебели с каталогом и карточками моделей.",
-    url: "https://domkapsul.ru/",
-    domain: "domkapsul.ru",
-    image: "portfolioDomkapsul",
-  },
-  {
-    title: "Nozbart",
-    type: "Оборудование",
-    text: "Сайт официального дистрибьютора оборудования для бассейнов с каталогом продукции.",
-    url: "https://nozbart-russia.ru/",
-    domain: "nozbart-russia.ru",
-    image: "portfolioNozbart",
-  },
-  {
-    title: "Союз Застройщиков",
-    type: "Недвижимость",
-    text: "Сайт компании по подбору новостроек с презентацией услуг и объектов.",
-    url: "https://soyz-zastroi.ru/",
-    domain: "soyz-zastroi.ru",
-    image: "portfolioSoyz",
-  },
-  {
-    title: "Аштанга йога",
-    type: "Услуги",
-    text: "Сайт школы с расписанием, ценами, правилами и записью на практику.",
-    url: "https://ashtanga-yoga.guru/",
-    domain: "ashtanga-yoga.guru",
-    image: "portfolioAshtanga",
-  },
-  {
-    title: "Инженерик-WEB",
-    type: "Лендинг",
-    text: "Лендинг студии веб-разработки с услугами, портфолио, тарифами и формой заявки.",
-    url: "https://liderscan.ru/demo/inzhenerik/#top",
-    domain: "liderscan.ru/demo/inzhenerik",
-    image: "portfolioInzhenerik",
   },
 ];
 
@@ -372,10 +250,15 @@ function getScrambledText(text, progress, tick, seed) {
 }
 
 function ScrambleText({ className, text, delay = 0, duration = 860, seed = 0, direction = "in" }) {
-  const [output, setOutput] = useState("");
+  const [output, setOutput] = useState(text);
   const [isSettled, setIsSettled] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOutput(text);
+      setIsSettled(true);
+      return;
+    }
     let frameId = 0;
     let timerId = 0;
 
@@ -433,6 +316,10 @@ function PhotoCard({ className, image, alt, label, lines, delay = 0, rhythmSeed 
   const [showLine, setShowLine] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShowLine(true);
+      return;
+    }
     const timers = [];
     let index = 0;
     let cycle = 0;
@@ -520,7 +407,6 @@ function Hero({ config, onOpenAchievement }) {
   return (
     <section className="ls-hero">
       <div className="ls-hero-grid" aria-hidden="true" />
-      <AchievementNotice image={config.images.nikitaHackathon} onOpen={onOpenAchievement} />
       <div className="ls-shell ls-hero-canvas">
         <PhotoCard
           className="ls-photo-founder"
@@ -555,44 +441,26 @@ function Hero({ config, onOpenAchievement }) {
           onOpenAchievement={onOpenAchievement}
         />
 
-        <div className="ls-hero-title">
-          <h1>Автоматизируем ежедневные процессы бизнеса</h1>
-        </div>
-
         <div className="ls-hero-brief">
-          <p>
-            Создаем CRM, WMS, личные кабинеты, сервисные платформы, интернет-магазины и интеграции.
-            Соединяем опыт в бизнес-процессах с новым взглядом на современные технологии.
-          </p>
+          <h1>Веб-системы <br />для <span>бизнеса</span></h1>
+          <p>Разрабатываем сайты, CRM и личные кабинеты. Связываем склад и заказы с 1С и маркетплейсами.</p>
           <div className="ls-actions">
-            <a className="ls-button ls-button-primary" href={config.urls.sites}>
-              <Globe2 size={18} aria-hidden="true" />
-              Выбрать сайт
+            <a className="ls-button ls-button-primary" href="#cases">
+              Наши работы <ArrowDown size={18} aria-hidden="true" />
             </a>
             <a className="ls-button" href={config.urls.contact}>
               <ArrowRight size={18} aria-hidden="true" />
               Обсудить задачу
             </a>
-            <a className="ls-button" href={config.urls.industrial}>
-              <Archive size={18} aria-hidden="true" />
-              Оцифровка
-            </a>
-            <a className="ls-button" href={config.urls.cabinet}>
-              <LogIn size={18} aria-hidden="true" />
-              {config.cabinetLabel}
+          </div>
+          <div className="ls-quick-links">
+            <a href={config.urls.sites}><Globe2 size={16} aria-hidden="true" />Выбрать сайт</a>
+            <a href={config.urls.industrial}><Archive size={16} aria-hidden="true" />Оцифровка</a>
+            <a href={config.urls.cabinet}>
+              <LogIn size={16} aria-hidden="true" />{config.cabinetLabel}
             </a>
           </div>
         </div>
-      </div>
-
-      <div className="ls-shell ls-tags" aria-label="Направления">
-        <span>Сайты</span>
-        <span>CRM</span>
-        <span>WMS</span>
-        <span>Фулфилмент</span>
-        <span>B2B-порталы</span>
-        <span>Интеграции</span>
-        <span>OCR</span>
       </div>
     </section>
   );
@@ -618,207 +486,6 @@ function Process() {
             <p>{item.text}</p>
           </article>
         ))}
-      </div>
-    </section>
-  );
-}
-
-function Projects({ images }) {
-  const viewportRef = useRef(null);
-  const trackRef = useRef(null);
-  const motionRef = useRef({
-    offset: 0,
-    loopWidth: 0,
-    lastTime: 0,
-    rafId: 0,
-    isDragging: false,
-    pointerId: null,
-    startX: 0,
-    lastX: 0,
-    moved: false,
-    resumeAt: 0,
-  });
-  const [isDragging, setIsDragging] = useState(false);
-  const projectLoop = [...projects, ...projects];
-
-  const applyProjectPosition = useCallback(() => {
-    const state = motionRef.current;
-    const track = trackRef.current;
-
-    if (!track) {
-      return;
-    }
-
-    if (state.loopWidth > 0) {
-      state.offset = ((state.offset % state.loopWidth) + state.loopWidth) % state.loopWidth;
-    }
-
-    track.style.transform = `translate3d(${-state.offset}px, 0, 0)`;
-  }, []);
-
-  useEffect(() => {
-    const state = motionRef.current;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const measure = () => {
-      const track = trackRef.current;
-
-      if (!track) {
-        return;
-      }
-
-      state.loopWidth = track.scrollWidth / 2;
-      applyProjectPosition();
-    };
-
-    const tick = (time) => {
-      if (!state.lastTime) {
-        state.lastTime = time;
-      }
-
-      const delta = Math.min(time - state.lastTime, 40);
-      state.lastTime = time;
-
-      if (
-        !prefersReducedMotion.matches &&
-        !state.isDragging &&
-        state.pointerId === null &&
-        time >= state.resumeAt &&
-        state.loopWidth > 0
-      ) {
-        state.offset += (state.loopWidth / 38000) * delta;
-      }
-
-      applyProjectPosition();
-      state.rafId = window.requestAnimationFrame(tick);
-    };
-
-    measure();
-    window.addEventListener("resize", measure);
-    state.rafId = window.requestAnimationFrame(tick);
-
-    return () => {
-      window.removeEventListener("resize", measure);
-      window.cancelAnimationFrame(state.rafId);
-    };
-  }, [applyProjectPosition]);
-
-  const handleProjectPointerDown = useCallback((event) => {
-    if (event.button !== undefined && event.button !== 0) {
-      return;
-    }
-
-    const state = motionRef.current;
-
-    state.pointerId = event.pointerId;
-    state.startX = event.clientX;
-    state.lastX = event.clientX;
-    state.moved = false;
-    state.resumeAt = Number.POSITIVE_INFINITY;
-  }, []);
-
-  const handleProjectPointerMove = useCallback(
-    (event) => {
-      const state = motionRef.current;
-
-      if (state.pointerId !== event.pointerId) {
-        return;
-      }
-
-      const totalDelta = event.clientX - state.startX;
-
-      if (!state.isDragging && Math.abs(totalDelta) < 10) {
-        return;
-      }
-
-      if (!state.isDragging) {
-        state.isDragging = true;
-        state.moved = true;
-        setIsDragging(true);
-        viewportRef.current?.setPointerCapture?.(event.pointerId);
-      }
-
-      const dragDelta = event.clientX - state.lastX;
-      state.lastX = event.clientX;
-      state.offset -= dragDelta;
-
-      applyProjectPosition();
-      event.preventDefault();
-    },
-    [applyProjectPosition],
-  );
-
-  const finishProjectDrag = useCallback((event) => {
-    const state = motionRef.current;
-    const viewport = viewportRef.current;
-
-    if (!state.isDragging || state.pointerId !== event.pointerId) {
-      if (state.pointerId === event.pointerId) {
-        state.pointerId = null;
-        state.resumeAt = window.performance.now() + 250;
-      }
-
-      return;
-    }
-
-    state.isDragging = false;
-    state.pointerId = null;
-    state.resumeAt = window.performance.now() + 1200;
-    setIsDragging(false);
-    viewport?.releasePointerCapture?.(event.pointerId);
-  }, []);
-
-  const handleProjectClickCapture = useCallback((event) => {
-    const state = motionRef.current;
-
-    if (!state.moved) {
-      return;
-    }
-
-    event.preventDefault();
-    event.stopPropagation();
-    window.setTimeout(() => {
-      state.moved = false;
-    }, 0);
-  }, []);
-
-  return (
-    <section id="cases" className="ls-section ls-shell">
-      <SectionTitle
-        kicker="Проекты"
-        title="Работы, которые можно открыть"
-        text="Сайты, сервисы и интерактивные концепты. Откройте проект, чтобы познакомиться с ним."
-      />
-      <div className="ls-projects-reveal ls-reveal" style={{ "--reveal-delay": "0.12s" }}>
-        <div
-          ref={viewportRef}
-          className={`ls-projects${isDragging ? " is-dragging" : ""}`}
-          aria-label="Наши работы"
-          onClickCapture={handleProjectClickCapture}
-          onPointerCancel={finishProjectDrag}
-          onPointerDown={handleProjectPointerDown}
-          onPointerMove={handleProjectPointerMove}
-          onPointerUp={finishProjectDrag}
-        >
-          <div ref={trackRef} className="ls-project-track">
-            {projectLoop.map((project, index) => (
-              <article key={`${project.domain}-${index}`} className="ls-project">
-                <a href={project.url} target="_blank" rel="noopener noreferrer">
-                  <img src={images[project.image]} alt={`Сайт ${project.title}`} />
-                  <span>
-                    {project.domain}
-                    <ExternalLink size={14} aria-hidden="true" />
-                  </span>
-                </a>
-                <div>
-                  <p>{project.type}</p>
-                  <h3>{project.title}</h3>
-                  <strong>{project.text}</strong>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -983,8 +650,8 @@ function Contact({ config }) {
             <Archive size={18} aria-hidden="true" />
             Промышленная оцифровка
           </a>
-          <a className="ls-button" href={config.urls.cabinet}>
-            <LogIn size={18} aria-hidden="true" />
+          <a href={config.urls.cabinet}>
+            <LogIn size={16} aria-hidden="true" />
             Вход в кабинет
           </a>
         </div>
@@ -1011,6 +678,7 @@ function HomeApp() {
         originalImage={config.images.nikitaHackathonOriginal}
       />
       <Projects images={config.images} />
+      <AchievementNotice image={config.images.nikitaHackathon} onOpen={openAchievement} />
       <Testimonials />
       <Services />
       <section className="ls-section ls-shell" aria-labelledby="krona-training-title">
