@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, SlidersHorizontal, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, Plus, SlidersHorizontal, X } from "lucide-react";
 import { projects } from "./projects";
 import "./portfolio.css";
 
@@ -72,14 +72,14 @@ function WorkCard({ project, images }) {
   const { title, type, text, image, url, action, color, extra } = project;
   const preview = images[image] || image;
   return (
-    <article className="work-card" style={{ "--tint": color }}>
+    <article className={extra ? "work-card work-pair" : "work-card"} style={{ "--tint": color }}>
       <a href={url || preview} target="_blank" rel="noopener noreferrer">
         <div className="work-preview">
           <img src={preview} alt="" width="680" height="432" loading="lazy" decoding="async" />
         </div>
         <div className="work-copy">
           <span>{type}</span>
-          <h3>{title}</h3>
+          <h2>{title}</h2>
           <p>{text}</p>
           <strong>{action} <ArrowUpRight size={17} aria-hidden="true" /></strong>
         </div>
@@ -112,7 +112,6 @@ export function Projects({ images }) {
       }
     }
     window.addEventListener("hashchange", sync);
-    if (location.hash === "#works" || location.hash === "#cases") sync();
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
@@ -131,14 +130,19 @@ export function Projects({ images }) {
   return (
     <section className="ls-shell work" id="cases" aria-labelledby="work-title">
       <div className="work-heading" id="works" ref={heading} tabIndex={-1}>
-        <div>
-          {expanded ? <a href="#cases"><ArrowLeft size={16} /> К подборке</a> : <span>Портфолио</span>}
-          <h2 id="work-title">{expanded ? "Все работы" : "Наши работы"}</h2>
-        </div>
-        {!expanded && <div className="work-arrows">
-          <button type="button" aria-label="Предыдущий проект" onClick={() => slide(-1)}><ArrowLeft size={20} /></button>
-          <button type="button" aria-label="Следующий проект" onClick={() => slide(1)}><ArrowRight size={20} /></button>
-        </div>}
+        <h1 id="work-title">{expanded ? "Все работы" : "Наши работы"}</h1>
+        {expanded ? (
+          <a className="work-back" href="#cases"><ArrowLeft size={17} /> К подборке</a>
+        ) : (
+          <div className="work-arrows">
+            <a className="work-all" href="#works" aria-label={`Все работы: ${projects.length}`}>
+              <LayoutGrid size={16} aria-hidden="true" />
+              <span>Все <span className="work-all-label">работы · </span>{projects.length}</span>
+            </a>
+            <button type="button" aria-label="Предыдущий проект" onClick={() => slide(-1)}><ArrowLeft size={19} /></button>
+            <button type="button" aria-label="Следующий проект" onClick={() => slide(1)}><ArrowRight size={19} /></button>
+          </div>
+        )}
       </div>
       {expanded && <>
         <Filters filters={filters} onApply={value => { setFilters(value); setLimit(9); }} />
@@ -150,10 +154,9 @@ export function Projects({ images }) {
       <div key={expanded ? "catalog" : "featured"} ref={track} className={expanded ? "work-grid" : "work-strip"}>
         {visible.map(project => <WorkCard key={project.image} project={project} images={images} />)}
       </div>
-      {!expanded ? <a className="work-primary" href="#works">Все работы <ArrowRight size={19} /></a> :
-        limit < results.length && <button type="button" className="work-primary" onClick={() => setLimit(limit + 6)}>
-          Показать ещё {Math.min(6, results.length - limit)} <Plus size={18} />
-        </button>}
+      {expanded && limit < results.length && <button type="button" className="work-primary" onClick={() => setLimit(limit + 6)}>
+        Показать ещё {Math.min(6, results.length - limit)} <Plus size={18} />
+      </button>}
     </section>
   );
 }
