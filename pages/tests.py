@@ -47,7 +47,7 @@ class PublicSiteTests(SimpleTestCase):
             f"/static/{image_path}",
         )
         self.assertIsNotNone(finders.find(image_path))
-        self.assertContains(response, "main-add-nozbart-20260711.js?v=20261219-house-pro-portfolio")
+        self.assertContains(response, "main-add-nozbart-20260711.js?v=20270102-gallery")
 
     def test_home_config_includes_latest_portfolio_previews(self):
         response = self.client.get(reverse("pages:home"))
