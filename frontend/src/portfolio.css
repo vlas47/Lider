@@ -108,12 +108,21 @@
   .work-pair strong, .work .work-extra { font-size: 13px; gap: 3px; }
   .work .work-extra { right: 10px; }
 }
-.work-filters { align-items: start; }
+.work-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.work-filters > .work-choices { grid-column: 1 / -1; }
 .work-choices button[aria-pressed=true]:hover { color: var(--ls-bg); }
 .work-choices { flex-wrap: wrap; gap: 7px; }
 :is(.work-choices button, .work-filter-toggle) { font-size: 14px; font-weight: 650; padding: 0 15px; height: 40px; }
 .work-filter-toggle { margin-left: auto; flex: none; }
-.work-summary { margin: 14px 0 22px; font-size: 14px; color: #c5c6d6; justify-content: space-between; }
+.work .work-topics-toggle { display: none; color: var(--ls-accent); }
+.work-count { font-weight: 500; opacity: .8; font-variant-numeric: tabular-nums; }
+.work-filters > .work-choices button { gap: 6px; padding: 0 11px; }
+.work-summary { min-width: 0; overflow-wrap: anywhere; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: #c5c6d6; }
 .work-summary button { color: var(--ls-accent); }
 .work dialog {
   margin: auto;
@@ -156,7 +165,14 @@ body:has(.work dialog[open]) { overflow: hidden; }
   .work .work-primary { width: 100%; margin-top: 22px; }
   .work-copy { padding: 17px; }
   .work-copy p { font-size: 15px; margin-bottom: 20px; }
-  .work-filters > .work-choices { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .work-filters { gap: 10px; margin-bottom: 14px; }
+  .work-summary { font-size: 13px; gap: 4px; flex-direction: column; align-items: flex-start; }
+  .work-filters > .work-choices { gap: 6px; }
+  .work-filters > .work-choices button { padding: 0 10px; gap: 5px; }
+  .work .work-topics-toggle { display: flex; }
+  .work-filters[data-expanded=false] > .work-choices button[aria-pressed=false]:nth-child(n+8) {
+    display: none;
+  }
   .work-choices button { flex: none; }
   .work h1 { font-size: clamp(20px, 6vw, 26px); }
   .work-arrows .work-all { margin-right: 0; font-size: 13px; padding: 0 12px; height: 38px; gap: 6px; }

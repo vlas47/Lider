@@ -7,8 +7,9 @@ export const projects = [
     "image": "/static/img/work/parts.jpg",
     "action": "Открыть сайт",
     "color": "#526778",
+    "topics": ["Товары и продажи", "Запчасти и оборудование", "Склад и доставка", "Заказы и поставки"],
     "tasks": [
-      "Каталоги",
+      "Карточки товаров",
       "Личные кабинеты"
     ],
     "tech": [
@@ -25,10 +26,11 @@ export const projects = [
     "image": "portfolioSantehshkaf",
     "action": "Собрать шкаф",
     "color": "#789dbb",
+    "topics": ["Мебель на заказ", "Производство", "Товары и продажи", "Ремонт и интерьер", "Расчёт стоимости", "Сборка в 3D"],
     "tasks": [
       "Конструкторы",
-      "Каталоги",
-      "Интерактив"
+      "Карточки товаров",
+      "Интерактивные элементы"
     ],
     "tech": [
       "Django",
@@ -45,6 +47,7 @@ export const projects = [
     "image": "/static/img/work/concerts.jpg",
     "action": "Открыть афишу",
     "color": "#925659",
+    "topics": ["Театры и мероприятия", "Спорт и досуг"],
     "tasks": [
       "Билеты и запись",
       "Личные кабинеты"
@@ -63,8 +66,9 @@ export const projects = [
     "image": "/static/img/work/interiors.jpg",
     "action": "Смотреть проекты",
     "color": "#998872",
+    "topics": ["Ремонт и интерьер", "Недвижимость", "Запись и заявки"],
     "tasks": [
-      "Каталоги"
+      "Галерея проектов"
     ],
     "tech": [
       "Tilda",
@@ -80,6 +84,7 @@ export const projects = [
     "image": "/static/img/work/documents.jpg",
     "action": "Попробовать демо",
     "color": "#377e84",
+    "topics": ["Строительство", "Работа с документами"],
     "tasks": [
       "Документы"
     ],
@@ -97,9 +102,10 @@ export const projects = [
     "image": "/static/img/work/prints.jpg",
     "action": "Попробовать демо",
     "color": "#84a380",
+    "topics": ["Печать и сувениры", "Производство", "Товары и продажи", "Реклама и дизайн"],
     "tasks": [
       "Конструкторы",
-      "Интерактив"
+      "Интерактивные элементы"
     ],
     "tech": [
       "JavaScript",
@@ -113,6 +119,7 @@ export const projects = [
     "text": "Выбор программы, обучение и тестирование в кабинете слушателя. Для учебного центра — протоколы и реестр.",
     "url": "https://krona38.ru/",
     "image": "portfolioKrona",
+    "topics": ["Обучение", "Работа с документами"],
     "tasks": [
       "Обучение",
       "Личные кабинеты",
@@ -131,10 +138,11 @@ export const projects = [
     "text": "Каталог проектов и построенных каркасных домов с фильтрами и интерактивной сборкой дома «Кедр» по слоям.",
     "url": "https://liderscan.ru/demo/house/",
     "image": "portfolioHousePro",
+    "topics": ["Строительство", "Недвижимость", "Сборка в 3D"],
     "tasks": [
       "Конструкторы",
-      "Каталоги",
-      "Интерактив"
+      "Подбор жилья",
+      "Интерактивные элементы"
     ],
     "tech": [
       "Django",
@@ -151,6 +159,7 @@ export const projects = [
     "image": "/static/img/work/accounting.jpg",
     "action": "Рассчитать стоимость",
     "color": "#478895",
+    "topics": ["Услуги для бизнеса", "Расчёт стоимости", "Работа с документами", "Консультации", "Запись и заявки"],
     "tasks": [
       "Личные кабинеты"
     ],
@@ -168,6 +177,7 @@ export const projects = [
     "image": "/static/img/work/events.jpg",
     "action": "Открыть афишу",
     "color": "#7d83b4",
+    "topics": ["Театры и мероприятия", "Туризм и отдых", "Спорт и досуг", "Запись и заявки"],
     "tasks": [
       "Билеты и запись",
       "Личные кабинеты"
@@ -185,6 +195,7 @@ export const projects = [
     "url": "https://liderscan.ru/demo/cutpro/calculator",
     "image": "portfolioCutPro",
     "action": "Открыть калькулятор",
+    "topics": ["Производство", "Мебель на заказ", "Расчёт стоимости"],
     "tasks": [
       "Конструкторы"
     ],
@@ -201,6 +212,7 @@ export const projects = [
     "image": "/static/img/work/training.jpg",
     "action": "Выбрать курс",
     "color": "#5488b1",
+    "topics": ["Обучение", "Работа с документами"],
     "tasks": [
       "Обучение",
       "Личные кабинеты"
@@ -221,8 +233,9 @@ export const projects = [
       "url": "https://liderscan.ru/demo/motion/sand/",
       "label": "Автомобиль"
     },
+    "topics": ["Реклама и дизайн"],
     "tasks": [
-      "Интерактив"
+      "Интерактивные элементы"
     ],
     "tech": [
       "JavaScript",
@@ -237,8 +250,9 @@ export const projects = [
     "text": "Новая главная, меню для телефона и заявка на консультацию в два шага.",
     "url": "https://alx-expert.ru/",
     "image": "portfolioAlxExpert",
+    "topics": ["Помощь людям", "Консультации", "Запись и заявки"],
     "tasks": [
-      "Услуги"
+      "Описание услуг"
     ],
     "tech": [
       "JavaScript",
@@ -255,9 +269,10 @@ export const projects = [
     "image": "/static/img/work/stoves.jpg",
     "action": "Открыть демо",
     "color": "#976848",
+    "topics": ["Строительство", "Ремонт и интерьер", "Запись и заявки"],
     "tasks": [
-      "Услуги",
-      "Интерактив"
+      "Описание услуг",
+      "Интерактивные элементы"
     ],
     "tech": [
       "JavaScript"
@@ -270,8 +285,9 @@ export const projects = [
     "text": "Сайт бюро переводов с каталогом услуг, переводом документов и онлайн-заявкой.",
     "url": "https://globetranslate.ru/",
     "image": "portfolioGlobeTranslate",
+    "topics": ["Услуги для бизнеса", "Работа с документами", "Запись и заявки"],
     "tasks": [
-      "Услуги",
+      "Описание услуг",
       "Документы"
     ],
     "tech": [
@@ -286,8 +302,9 @@ export const projects = [
     "text": "Сайт фулфилмент-оператора для селлеров маркетплейсов.",
     "url": "https://fullbox.ru/",
     "image": "portfolioFullbox",
+    "topics": ["Склад и доставка", "Заказы и поставки", "Товары и продажи", "Услуги для бизнеса"],
     "tasks": [
-      "Услуги"
+      "Описание услуг"
     ],
     "tech": [],
     "format": "Сайт",
@@ -301,8 +318,9 @@ export const projects = [
     "image": "/static/img/work/membership.jpg",
     "action": "Рассчитать взносы",
     "color": "#4987a8",
+    "topics": ["Строительство", "Услуги для бизнеса", "Расчёт стоимости", "Запись и заявки"],
     "tasks": [
-      "Услуги"
+      "Описание услуг"
     ],
     "tech": [
       "WordPress",
@@ -316,8 +334,9 @@ export const projects = [
     "text": "Сайт производителя капсульной мебели с каталогом и карточками моделей.",
     "url": "https://domkapsul.ru/",
     "image": "portfolioDomkapsul",
+    "topics": ["Мебель на заказ", "Производство", "Товары и продажи"],
     "tasks": [
-      "Каталоги"
+      "Карточки товаров"
     ],
     "tech": [
       "Django"
@@ -331,8 +350,9 @@ export const projects = [
     "text": "Сайт официального дистрибьютора оборудования для бассейнов с каталогом продукции.",
     "url": "https://nozbart-russia.ru/",
     "image": "portfolioNozbart",
+    "topics": ["Товары и продажи", "Запчасти и оборудование", "Заказы и поставки"],
     "tasks": [
-      "Каталоги"
+      "Карточки товаров"
     ],
     "tech": [
       "Django",
@@ -350,8 +370,9 @@ export const projects = [
     "image": "/static/img/work/metal.jpg",
     "action": "Сравнить варианты",
     "color": "#9a6d68",
+    "topics": ["Производство", "Услуги для бизнеса", "Запись и заявки"],
     "tasks": [
-      "Услуги"
+      "Описание услуг"
     ],
     "tech": [
       "JavaScript"
@@ -364,8 +385,9 @@ export const projects = [
     "text": "Сайт компании по подбору новостроек с презентацией услуг и объектов.",
     "url": "https://soyz-zastroi.ru/",
     "image": "portfolioSoyz",
+    "topics": ["Недвижимость"],
     "tasks": [
-      "Каталоги"
+      "Подбор жилья"
     ],
     "tech": [
       "Django",
@@ -380,6 +402,7 @@ export const projects = [
     "text": "Сайт школы с расписанием, ценами, правилами и записью на практику.",
     "url": "https://ashtanga-yoga.guru/",
     "image": "portfolioAshtanga",
+    "topics": ["Спорт и досуг", "Обучение", "Запись и заявки"],
     "tasks": [
       "Билеты и запись"
     ],
@@ -397,8 +420,9 @@ export const projects = [
     "image": "/static/img/work/support.jpg",
     "action": "Открыть макет",
     "color": "#758a6d",
+    "topics": ["Помощь людям", "Запись и заявки"],
     "tasks": [
-      "Услуги"
+      "Описание услуг"
     ],
     "tech": [
       "JavaScript",
@@ -412,8 +436,9 @@ export const projects = [
     "text": "Сайт рекламного агентства с каталогом полиграфии, сувениров и услуг для бизнеса.",
     "url": "https://aur-a.ru/",
     "image": "portfolioAura",
+    "topics": ["Реклама и дизайн", "Печать и сувениры", "Товары и продажи", "Услуги для бизнеса"],
     "tasks": [
-      "Каталоги"
+      "Карточки товаров"
     ],
     "tech": [],
     "format": "Сайт",
@@ -425,8 +450,9 @@ export const projects = [
     "text": "Лендинг студии веб-разработки с услугами, портфолио, тарифами и формой заявки.",
     "url": "https://liderscan.ru/demo/inzhenerik/#top",
     "image": "portfolioInzhenerik",
+    "topics": ["Услуги для бизнеса", "Реклама и дизайн", "Запись и заявки"],
     "tasks": [
-      "Услуги"
+      "Описание услуг"
     ],
     "tech": [
       "JavaScript"
@@ -441,8 +467,9 @@ export const projects = [
     "url": null,
     "image": "portfolioLextours",
     "action": "Посмотреть скриншот",
+    "topics": ["Туризм и отдых", "Запись и заявки"],
     "tasks": [
-      "Услуги"
+      "Описание услуг"
     ],
     "tech": [
       "PHP"
