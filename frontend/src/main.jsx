@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { Archive, ArrowDown, ArrowRight, ExternalLink, Globe2, LogIn, Phone, ShieldCheck, Trophy } from "lucide-react";
+import { Archive, ArrowRight, ExternalLink, Globe2, LogIn, Phone, ShieldCheck } from "lucide-react";
 import { AchievementDialog, AchievementNotice } from "./achievement-news";
 import "./styles.css";
 import { Projects } from "./portfolio";
@@ -154,32 +154,6 @@ const testimonials = [
 ];
 
 const stack = ["React", "Django", "FastAPI", "PostgreSQL", "Redis", "REST API", "1С", "OCR", "Docker"];
-const scrambleChars = "01<>/[]{}#$%&*@!?ЖЙЯФλΞΔ";
-const holdRhythm = [3600, 4700, 3100, 4200, 5400, 3900];
-const buildRhythm = [720, 1040, 860, 1210, 930, 1120];
-
-function clamp01(value) {
-  return Math.min(Math.max(value, 0), 1);
-}
-
-function rhythmJitter(seed, index, cycle, range) {
-  return (seed * 97 + index * 383 + cycle * 211) % range;
-}
-
-function getLineHoldMs(seed, index, cycle) {
-  const base = holdRhythm[(seed + index + cycle) % holdRhythm.length];
-  return base + rhythmJitter(seed, index, cycle, 1200) - 420;
-}
-
-function getBuildDurationMs(seed, index, cycle) {
-  const base = buildRhythm[(seed + index * 2 + cycle) % buildRhythm.length];
-  return base + rhythmJitter(seed, index, cycle, 360);
-}
-
-function getScatterDurationMs(seed, index, cycle) {
-  return 340 + rhythmJitter(seed, index, cycle, 280);
-}
-
 function SectionTitle({ kicker, title, text }) {
   return (
     <div className="ls-section-title ls-reveal">
@@ -228,240 +202,37 @@ function useScrollReveal() {
   }, []);
 }
 
-function getScrambledText(text, progress, tick, seed) {
-  const letters = Array.from(text);
-
-  return letters
-    .map((letter, index) => {
-      if (letter === " ") {
-        return " ";
-      }
-
-      const revealAt = (index + 1) / letters.length;
-      const jitter = (((seed + index * 13) % 9) - 4) * 0.018;
-
-      if (progress >= revealAt + jitter) {
-        return letter;
-      }
-
-      return scrambleChars[(index * 7 + tick * 3 + seed + letters.length) % scrambleChars.length];
-    })
-    .join("");
-}
-
-function ScrambleText({ className, text, delay = 0, duration = 860, seed = 0, direction = "in" }) {
-  const [output, setOutput] = useState(text);
-  const [isSettled, setIsSettled] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setOutput(text);
-      setIsSettled(true);
-      return;
-    }
-    let frameId = 0;
-    let timerId = 0;
-
-    setOutput("");
-    setIsSettled(false);
-
-    timerId = window.setTimeout(() => {
-      const startedAt = window.performance.now();
-      let maxProgress = 0;
-
-      const run = (now) => {
-        const elapsed = now - startedAt;
-        const rawProgress = clamp01(elapsed / duration);
-        const pace = Math.pow(rawProgress, 0.72 + ((seed % 5) * 0.07));
-        const pulse =
-          Math.sin(elapsed / (74 + (seed % 37))) * 0.028 +
-          Math.sin(elapsed / (151 + (seed % 53))) * 0.035;
-        const progress = clamp01(Math.max(maxProgress, pace + pulse));
-        const frameSpeed = 28 + ((Math.floor(elapsed / 170) + seed) % 7) * 11;
-        const tick = Math.floor((now + seed * 19) / frameSpeed);
-
-        maxProgress = progress;
-
-        if (direction === "out") {
-          setOutput(rawProgress >= 1 ? "" : getScrambledText(text, 1 - rawProgress, tick, seed));
-        } else {
-          setOutput(rawProgress >= 1 ? text : getScrambledText(text, progress, tick, seed));
-        }
-
-        if (rawProgress < 1) {
-          frameId = window.requestAnimationFrame(run);
-        } else {
-          setIsSettled(direction === "in");
-        }
-      };
-
-      frameId = window.requestAnimationFrame(run);
-    }, delay * 1000);
-
-    return () => {
-      window.clearTimeout(timerId);
-      window.cancelAnimationFrame(frameId);
-    };
-  }, [delay, direction, duration, seed, text]);
-
+function Team({ config }) {
   return (
-    <span className={`${className}${isSettled ? " is-settled" : " is-scrambling"}`}>
-      {output}
-    </span>
-  );
-}
-
-function PhotoCard({ className, image, alt, label, lines, delay = 0, rhythmSeed = 1, onOpenAchievement }) {
-  const [lineState, setLineState] = useState({ index: 0, cycle: 0, direction: "in" });
-  const [showLine, setShowLine] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShowLine(true);
-      return;
-    }
-    const timers = [];
-    let index = 0;
-    let cycle = 0;
-
-    const addTimer = (callback, timeout) => {
-      const timerId = window.setTimeout(callback, timeout);
-      timers.push(timerId);
-    };
-
-    setLineState({ index: 0, cycle: 0, direction: "in" });
-    setShowLine(false);
-
-    const firstLineDelay = (delay + 1.08 + (rhythmSeed % 7) * 0.06) * 1000;
-
-    const scheduleNextLine = () => {
-      const holdMs = getLineHoldMs(rhythmSeed, index, cycle);
-
-      addTimer(() => {
-        setLineState({ index, cycle, direction: "out" });
-
-        addTimer(() => {
-          index = (index + 1) % lines.length;
-          cycle += 1;
-          setLineState({ index, cycle, direction: "in" });
-          scheduleNextLine();
-        }, getScatterDurationMs(rhythmSeed, index, cycle));
-      }, holdMs);
-    };
-
-    addTimer(() => {
-      setShowLine(true);
-      scheduleNextLine();
-    }, firstLineDelay);
-
-    return () => {
-      timers.forEach((timerId) => window.clearTimeout(timerId));
-    };
-  }, [delay, lines.length, rhythmSeed]);
-
-  const lineDuration = getBuildDurationMs(rhythmSeed, lineState.index, lineState.cycle);
-  const lineText = lines[lineState.index];
-
-  return (
-    <figure className={`ls-photo ${className}`} style={{ "--photo-delay": `${delay}s` }}>
-      <img src={image} alt={alt} />
-      {onOpenAchievement ? (
-        <button
-          type="button"
-          className="ls-photo-achievement"
-          onClick={onOpenAchievement}
-          aria-label="Читать новость: Никита Лапин занял первое место на хакатоне MAX"
-          aria-haspopup="dialog"
-          aria-controls="nikita-hackathon-news"
-          title="Никита Лапин — победитель хакатона MAX"
-        >
-          <Trophy size={15} aria-hidden="true" /> 1 место
-        </button>
-      ) : null}
-      <figcaption className="ls-photo-caption">
-        <ScrambleText
-          className="ls-photo-label"
-          text={label}
-          delay={delay + 0.45 + (rhythmSeed % 5) * 0.05}
-          duration={760 + (rhythmSeed % 4) * 180}
-          seed={rhythmSeed}
-        />
-        <strong className="ls-photo-lines">
-          {showLine ? (
-            <ScrambleText
-              key={`${className}-${lineState.index}-${lineState.cycle}-${lineState.direction}`}
-              className="ls-photo-line"
-              text={lineText}
-              duration={lineState.direction === "out" ? getScatterDurationMs(rhythmSeed, lineState.index, lineState.cycle) : lineDuration}
-              seed={rhythmSeed + lineState.index * 19 + lineState.cycle * 31}
-              direction={lineState.direction}
-            />
-          ) : null}
-        </strong>
-      </figcaption>
-    </figure>
-  );
-}
-
-function Hero({ config, onOpenAchievement }) {
-  return (
-    <section className="ls-hero">
-      <div className="ls-hero-grid" aria-hidden="true" />
-      <div className="ls-shell ls-hero-canvas">
-        <PhotoCard
-          className="ls-photo-founder"
-          image={config.images.founder}
-          alt="Опыт в бизнес-процессах"
-          label="Опыт"
-          lines={[
-            "Бизнес-процессы",
-            "Учет и заявки",
-            "Склады и остатки",
-            "Регламенты",
-            "Ответственность",
-          ]}
-          delay={0.08}
-          rhythmSeed={13}
-        />
-
-        <PhotoCard
-          className="ls-photo-next"
-          image={config.images.nextGen}
-          alt="Никита Лапин, разработчик нашей команды"
-          label="Новый взгляд"
-          lines={[
-            "Современные интерфейсы",
-            "Архитектура",
-            "AI и автоматизация",
-            "Быстрые прототипы",
-            "Чистый код",
-          ]}
-          delay={0.22}
-          rhythmSeed={31}
-          onOpenAchievement={onOpenAchievement}
-        />
-
-        <div className="ls-hero-brief">
-          <h1>Веб-системы <br />для <span>бизнеса</span></h1>
-          <p>Разрабатываем сайты, CRM и личные кабинеты. Связываем склад и заказы с 1С и маркетплейсами.</p>
-          <div className="ls-actions">
-            <a className="ls-button ls-button-primary" href="#cases">
-              Наши работы <ArrowDown size={18} aria-hidden="true" />
-            </a>
-            <a className="ls-button" href={config.urls.contact}>
-              <ArrowRight size={18} aria-hidden="true" />
-              Обсудить задачу
-            </a>
-          </div>
-          <div className="ls-quick-links">
-            <a href={config.urls.sites}><Globe2 size={16} aria-hidden="true" />Выбрать сайт</a>
-            <a href={config.urls.industrial}><Archive size={16} aria-hidden="true" />Оцифровка</a>
-            <a href={config.urls.cabinet}>
-              <LogIn size={16} aria-hidden="true" />{config.cabinetLabel}
-            </a>
-          </div>
+    <section className="ls-shell ls-team" id="team" aria-labelledby="team-title">
+      <div className="ls-team-intro">
+        <p className="ls-kicker">Lapin Systems</p>
+        <h2 id="team-title">Наша команда</h2>
+        <p>Разрабатываем сайты и системы учёта. Связываем заказы, склад и продажи с 1С и маркетплейсами.</p>
+        <p>Начинаем с того, как вы работаете сейчас. Вместе выбираем, что автоматизировать, и проверяем прототип на ваших примерах.</p>
+        <a className="ls-button ls-button-primary" href={config.urls.contact}>
+          Обсудить задачу <ArrowRight size={18} aria-hidden="true" />
+        </a>
+        <div className="ls-quick-links">
+          <a href={config.urls.sites}><Globe2 size={16} aria-hidden="true" />Выбрать сайт</a>
+          <a href={config.urls.industrial}><Archive size={16} aria-hidden="true" />Оцифровка</a>
+          <a href={config.urls.cabinet}><LogIn size={16} aria-hidden="true" />{config.cabinetLabel}</a>
         </div>
       </div>
+      <figure className="ls-person">
+        <img src={config.images.founder} alt="" loading="lazy" />
+        <figcaption>
+          <strong>Владимир Лапин</strong>
+          <span>Бизнес-процессы и интеграции</span>
+        </figcaption>
+      </figure>
+      <figure className="ls-person ls-person-next">
+        <img src={config.images.nextGen} alt="" loading="lazy" />
+        <figcaption>
+          <strong>Никита Лапин</strong>
+          <span>Разработка и интерфейсы</span>
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -671,13 +442,13 @@ function HomeApp() {
 
   return (
     <div className="ls-home">
-      <Hero config={config} onOpenAchievement={openAchievement} />
+      <Projects images={config.images} />
+      <Team config={config} />
       <AchievementDialog
         dialogRef={newsDialogRef}
         image={config.images.nikitaHackathon}
         originalImage={config.images.nikitaHackathonOriginal}
       />
-      <Projects images={config.images} />
       <AchievementNotice image={config.images.nikitaHackathon} onOpen={openAchievement} />
       <Testimonials />
       <Services />
