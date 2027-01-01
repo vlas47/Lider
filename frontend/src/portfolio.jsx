@@ -3,47 +3,93 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, Plus, SlidersHorizonta
 import { projects } from "./projects";
 import "./portfolio.css";
 
-const categories = ["Каталоги", "Личные кабинеты", "Документы", "Конструкторы", "Билеты и запись", "Обучение", "Интерактив", "Услуги"];
+const topics = [
+  "Товары и продажи",
+  "Производство",
+  "Строительство",
+  "Обучение",
+  "Театры и мероприятия",
+  "Мебель на заказ",
+  "Недвижимость",
+  "Запчасти и оборудование",
+  "Ремонт и интерьер",
+  "Склад и доставка",
+  "Услуги для бизнеса",
+  "Туризм и отдых",
+  "Печать и сувениры",
+  "Спорт и досуг",
+  "Реклама и дизайн",
+  "Помощь людям",
+  "Расчёт стоимости",
+  "Сборка в 3D",
+  "Работа с документами",
+  "Заказы и поставки",
+  "Запись и заявки",
+  "Консультации",
+];
+const topicCounts = Object.fromEntries(topics.map(topic => [
+  topic, projects.filter(project => project.topics.includes(topic)).length,
+]));
+const features = [...new Set(projects.flatMap(project => project.tasks))];
 const technologies = [...new Set(projects.flatMap(project => project.tech))].sort();
-const initial = { task: "", tech: "", format: "" };
+const initial = { topic: "", task: "", tech: "", format: "" };
 const groups = [
-  ["task", "Задача", categories],
+  ["topic", "Сфера или задача", topics],
+  ["task", "Возможности", features],
   ["tech", "Технология", technologies],
   ["format", "Как посмотреть", ["Сайт", "Демо", "Скриншот"]],
 ];
 
-function matches(project, { task, tech, format }) {
-  return (!task || project.tasks.includes(task)) &&
+function matches(project, { topic, task, tech, format }) {
+  return (!topic || project.topics.includes(topic)) &&
+    (!task || project.tasks.includes(task)) &&
     (!tech || project.tech.includes(tech)) &&
     (!format || project.format === format);
 }
 
-function Choices({ options, value, onChange, label }) {
+function Choices({ options, value, onChange, label, counts, children }) {
   return (
     <div className="work-choices" role="group" aria-label={label}>
       {["", ...options].map(option => (
         <button key={option} type="button" aria-pressed={value === option} onClick={() => onChange(option)}>
           {option || "Все"}
+          {counts && <span aria-hidden="true" className="work-count">{option ? counts[option] : projects.length}</span>}
         </button>
       ))}
+      {children}
     </div>
   );
 }
 
-function Filters({ filters, onApply }) {
+function Filters({ filters, found, onApply }) {
   const dialog = useRef(null);
   const [draft, setDraft] = useState(initial);
+  const [showAll, setShowAll] = useState(false);
+
   const total = projects.filter(project => matches(project, draft)).length;
-  const count = Object.values(filters).filter(Boolean).length;
+  const applied = [filters.task, filters.tech, filters.format].filter(Boolean);
   return (
-    <div className="work-filters">
-      <Choices label="Задача" options={categories} value={filters.task}
-        onChange={task => onApply({ ...filters, task })} />
+    <div className="work-filters" data-expanded={showAll}>
+      <Choices label="Сфера или задача" options={topics} counts={topicCounts}
+        value={filters.topic} onChange={topic => {
+          onApply({ ...initial, topic });
+          setShowAll(false);
+        }}>
+        <button type="button" className="work-topics-toggle" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+          {showAll ? "Свернуть" : "Ещё темы"}
+          {showAll ? <X size={15} /> : <Plus size={15} />}
+        </button>
+      </Choices>
+      <div className="work-summary" role="status">
+        Найдено работ: {found}
+        {applied.length > 0 && <span>{applied.join(" · ")}</span>}
+        {Object.values(filters).some(Boolean) && <button type="button" onClick={() => onApply(initial)}>Сбросить фильтры</button>}
+      </div>
       <button type="button" className="work-filter-toggle" aria-haspopup="dialog" onClick={() => {
         setDraft(filters);
         dialog.current.showModal();
       }}>
-        <SlidersHorizontal size={17} /> Фильтры{count > 0 && ` · ${count}`}
+        <SlidersHorizontal size={17} /> Ещё фильтры{applied.length > 0 && ` · ${applied.length}`}
       </button>
       <dialog ref={dialog} aria-labelledby="filter-title" onClick={e => {
         if (e.target === e.currentTarget) dialog.current.close();
@@ -144,13 +190,9 @@ export function Projects({ images }) {
           </div>
         )}
       </div>
-      {expanded && <>
-        <Filters filters={filters} onApply={value => { setFilters(value); setLimit(9); }} />
-        <div className="work-summary" role="status">
-          Найдено работ: {results.length}
-          {Object.values(filters).some(Boolean) && <button type="button" onClick={() => { setFilters(initial); setLimit(9); }}>Сбросить фильтры</button>}
-        </div>
-      </>}
+      {expanded && (
+        <Filters filters={filters} found={results.length} onApply={value => { setFilters(value); setLimit(9); }} />
+      )}
       <div key={expanded ? "catalog" : "featured"} ref={track} className={expanded ? "work-grid" : "work-strip"}>
         {visible.map(project => <WorkCard key={project.image} project={project} images={images} />)}
       </div>
